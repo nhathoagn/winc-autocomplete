@@ -1,0 +1,90 @@
+import { LocalDictionary } from "./dictionary.js";
+import { DocumentStore, type Position } from "./document-store.js";
+import { LspBridge } from "./lsp-bridge.js";
+import { type RpcParams } from "./protocol.js";
+import { WorkspaceIndex } from "./workspace-index.js";
+export type PluginSettings = {
+    enabled: boolean;
+    ghostTextEnabled: boolean;
+    popupEnabled: boolean;
+    useLspForGhostText: boolean;
+    scanWorkspace: boolean;
+    extraScanPaths: string;
+    dictionaryPath: string;
+    minPrefixLength: number;
+    debounceMs: number;
+    maxPopupItems: number;
+};
+export type GhostLimits = {
+    ghostBytes: number;
+    ghostLines: number;
+};
+export type RpcClient = {
+    notify(method: string, params?: RpcParams): void;
+    request<T = unknown>(method: string, params?: RpcParams, timeoutMs?: number): Promise<T>;
+};
+export type SelectionEntry = {
+    start: Position;
+    end: Position;
+    reversed?: boolean;
+};
+export type AutocompleteControllerOptions = {
+    rpc: RpcClient;
+    store?: DocumentStore;
+    dictionary?: LocalDictionary;
+    index?: WorkspaceIndex;
+    lspBridge?: LspBridge;
+    bundledDictionaryPath?: string | null;
+};
+export declare class AutocompleteController {
+    private readonly rpc;
+    private readonly store;
+    private readonly dictionary;
+    private readonly index;
+    private readonly lspBridge;
+    private readonly bundledDictionaryPath;
+    private settings;
+    private limits;
+    private workspaceRoots;
+    private activeDocument;
+    private readonly selections;
+    private pendingChangeDoc;
+    private activeGhost;
+    private debounceTimer;
+    private requestSeq;
+    constructor(options: AutocompleteControllerOptions);
+    handleNotification(method: string, params: RpcParams): Promise<void>;
+    handleRequest(method: string, params: RpcParams): unknown;
+    handleInitialize(params: RpcParams): void;
+    handleSettingsChanged(params: RpcParams): void;
+    handleFoldersChanged(params: RpcParams): void;
+    handleFilesChanged(params: RpcParams): void;
+    handleActiveEditorChanged(params: RpcParams): void;
+    handleDocumentOpened(params: RpcParams): void;
+    handleDocumentChanged(params: RpcParams): void;
+    handleDocumentClosed(params: RpcParams): void;
+    handleSelectionChanged(params: RpcParams): void;
+    handleCompletionRequest(params: RpcParams): {
+        items: Array<Record<string, unknown>>;
+        isIncomplete: boolean;
+    };
+    handleAction(params: RpcParams): Promise<void>;
+    handleStatusClicked(params: RpcParams): void;
+    dispose(): void;
+    private handleGhostTextAccepted;
+    private handleGhostTextDismissed;
+    private toggleEnabled;
+    private scheduleGhostText;
+    private runGhostText;
+    private resolveGhostSuggestion;
+    private reloadLocalSources;
+    private reloadDictionary;
+    private clearGhostText;
+    private cancelPendingAndClear;
+    private cancelDebounce;
+    private getCollapsedCaret;
+    private applySettings;
+    private applyLimits;
+    private updateStatusBar;
+    private setStatus;
+}

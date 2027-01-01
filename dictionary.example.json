@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "label": "trycatch",
+      "insertText": "try {\n  $1\n} catch (${2:err}) {\n  $0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "Try/Catch block",
+      "languages": ["javascript", "typescript", "tsx", "jsx"]
+    },
+    {
+      "label": "fetchJson",
+      "insertText": "const res = await fetch(${1:url});\nconst data = await res.json();",
+      "snippet": true,
+      "kind": "function",
+      "detail": "Fetch JSON helper",
+      "languages": ["javascript", "typescript", "tsx", "jsx"]
+    },
+    {
+      "label": "TODO",
+      "insertText": "TODO(${1:owner}): $0",
+      "snippet": true,
+      "kind": "text",
+      "detail": "Todo note",
+      "languages": ["*"]
+    },
+    {
+      "label": "API_BASE_URL",
+      "kind": "constant",
+      "detail": "Project environment key",
+      "documentation": "Base URL for backend API requests."
+    },
+    {
+      "label": "defmain",
+      "insertText": "def main() -> None:\n    $0\n\nif __name__ == \"__main__\":\n    main()",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "Python main entrypoint",
+      "languages": ["python"]
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "entries": [
+    {
+      "label": "goerr",
+      "insertText": "if err != nil {\n\treturn $0err\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Standard Go error check and return.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gowrap",
+      "insertText": "if err != nil {\n\treturn fmt.Errorf(\"${1:operation failed}: %w\", err)$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Wrap returned Go error with context using %w.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "goctx",
+      "insertText": "ctx, cancel := context.WithTimeout(${1:ctx}, ${2:5*time.Second})\ndefer cancel()\n$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Create timeout context with deferred cancel.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "goeg",
+      "insertText": "g, gctx := errgroup.WithContext(${1:ctx})\ng.Go(func() error {\n\t$0\n\treturn nil\n})\nif err := g.Wait(); err != nil {\n\treturn err\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Structured concurrent work with golang.org/x/sync/errgroup.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gohttp",
+      "insertText": "func ${1:handleHealth}(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\t_ = json.NewEncoder(w).Encode(map[string]any{\"ok\": true})$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Go net/http JSON handler function.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gojson",
+      "insertText": "r.Body = http.MaxBytesReader(w, r.Body, 1<<20)\nvar req ${1:Request}\nif err := json.NewDecoder(r.Body).Decode(&req); err != nil {\n\thttp.Error(w, \"invalid JSON payload\", http.StatusBadRequest)\n\treturn\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Decode bounded JSON HTTP request body safely.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "goshutdown",
+      "insertText": "ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)\ndefer stop()\n\ngo func() {\n\tif err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {\n\t\tlog.Fatalf(\"server error: %v\", err)\n\t}\n}()\n\n<-ctx.Done()\nshutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\ndefer cancel()\nif err := srv.Shutdown(shutdownCtx); err != nil {\n\tlog.Printf(\"graceful shutdown failed: %v\", err)\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Graceful HTTP server shutdown on SIGINT/SIGTERM.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gotest",
+      "insertText": "func Test${1:Function}(t *testing.T) {\n\ttests := []struct {\n\t\tname string\n\t\twant ${2:string}\n\t}{\n\t\t{name: \"${3:basic}\", want: ${4:\"\"}},\n\t}\n\n\tfor _, tc := range tests {\n\t\tt.Run(tc.name, func(t *testing.T) {\n\t\t\t$0\n\t\t})\n\t}\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Idiomatic Go table-driven unit test.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gomux",
+      "insertText": "mux := http.NewServeMux()\nmux.HandleFunc(\"${1:GET /api/health}\", ${2:handleHealth})$0\nsrv := &http.Server{\n\tAddr:         \":${3:8080}\",\n\tHandler:      mux,\n\tReadTimeout:  10 * time.Second,\n\tWriteTimeout: 10 * time.Second,\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Go 1.22+ ServeMux with explicit server timeouts.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gomw",
+      "insertText": "func ${1:withLogging}(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tstart := time.Now()\n\t\tnext.ServeHTTP(w, r)\n\t\tlog.Printf(\"%s %s %s\", r.Method, r.URL.Path, time.Since(start))$0\n\t})\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Standard Go HTTP middleware wrapper.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "gostruct",
+      "insertText": "type ${1:Service} struct {\n\t${2:repo} ${3:Repository}\n}\n\nfunc New${1:Service}(${2:repo} ${3:Repository}) *${1:Service} {\n\treturn &${1:Service}{${2:repo}: ${2:repo}}\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Go struct with constructor function.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "godefer",
+      "insertText": "defer func() {\n\tif err := ${1:f}.Close(); err != nil {\n\t\t$0\n\t}\n}()",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: go",
+      "documentation": "Deferred Close() handling returned error explicitly.",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "label": "nestctrl",
+      "insertText": "import { Controller, Get } from '@nestjs/common';\nimport { ${1:Items}Service } from './${2:items}.service';\n\n@Controller('${2:items}')\nexport class ${1:Items}Controller {\n  constructor(private readonly ${2:items}Service: ${1:Items}Service) {}\n\n  @Get()\n  findAll() {\n    return this.${2:items}Service.findAll();$0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS controller with injected service.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestsvc",
+      "insertText": "import { Injectable } from '@nestjs/common';\n\n@Injectable()\nexport class ${1:Items}Service {\n  async findAll() {\n    $0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS injectable service provider.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestmod",
+      "insertText": "import { Module } from '@nestjs/common';\nimport { ${1:Items}Controller } from './${2:items}.controller';\nimport { ${1:Items}Service } from './${2:items}.service';\n\n@Module({\n  controllers: [${1:Items}Controller],\n  providers: [${1:Items}Service],\n  exports: [${1:Items}Service],\n})\nexport class ${1:Items}Module {}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS feature module with controller and exported service.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestdto",
+      "insertText": "import { IsString, MaxLength, MinLength } from 'class-validator';\n\nexport class ${1:CreateItem}Dto {\n  @IsString()\n  @MinLength(1)\n  @MaxLength(255)\n  ${2:name}!: string;$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS DTO with bounded class-validator rules.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestguard",
+      "insertText": "import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';\n\n@Injectable()\nexport class ${1:Auth}Guard implements CanActivate {\n  canActivate(context: ExecutionContext): boolean {\n    const req = context.switchToHttp().getRequest();\n    if (!req.headers.authorization) {\n      throw new UnauthorizedException('Missing authorization header');\n    }\n    $0\n    return true;\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS CanActivate guard skeleton.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestinter",
+      "insertText": "import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';\nimport { map, type Observable } from 'rxjs';\n\n@Injectable()\nexport class ${1:Response}Interceptor implements NestInterceptor {\n  intercept(_context: ExecutionContext, next: CallHandler): Observable<unknown> {\n    return next.handle().pipe(\n      map((data) => ({ data })),\n    );$0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS interceptor wrapping responses with RxJS map.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestfilter",
+      "insertText": "import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';\nimport type { Response } from 'express';\n\n@Catch()\nexport class ${1:AllExceptions}Filter implements ExceptionFilter {\n  catch(exception: unknown, host: ArgumentsHost): void {\n    const ctx = host.switchToHttp();\n    const res = ctx.getResponse<Response>();\n    const status = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;\n    const message = exception instanceof HttpException ? exception.getResponse() : 'Internal server error';\n    res.status(status).json({ statusCode: status, message });$0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS global HTTP exception filter.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestpipe",
+      "insertText": "import { ArgumentMetadata, BadRequestException, Injectable, PipeTransform } from '@nestjs/common';\n\n@Injectable()\nexport class ${1:ParseTrimmed}Pipe implements PipeTransform<string, string> {\n  transform(value: string, _metadata: ArgumentMetadata): string {\n    if (typeof value !== 'string') {\n      throw new BadRequestException('Expected string value');\n    }\n    return value.trim();$0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS custom PipeTransform validator.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestdec",
+      "insertText": "import { createParamDecorator, ExecutionContext } from '@nestjs/common';\n\nexport const ${1:CurrentUser} = createParamDecorator(\n  (_data: unknown, ctx: ExecutionContext) => {\n    const req = ctx.switchToHttp().getRequest();\n    return req.${2:user};$0\n  },\n);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS custom parameter decorator.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nesttest",
+      "insertText": "import { Test, type TestingModule } from '@nestjs/testing';\nimport { ${1:Items}Service } from './${2:items}.service';\n\ndescribe('${1:Items}Service', () => {\n  let service: ${1:Items}Service;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      providers: [${1:Items}Service],\n    }).compile();\n    service = module.get(${1:Items}Service);\n  });\n\n  it('should be defined', () => {\n    expect(service).toBeDefined();$0\n  });\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS TestingModule unit test suite.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestcron",
+      "insertText": "import { Injectable, Logger } from '@nestjs/common';\nimport { Cron, CronExpression } from '@nestjs/schedule';\n\n@Injectable()\nexport class ${1:Cleanup}Task {\n  private readonly logger = new Logger(${1:Cleanup}Task.name);\n\n  @Cron(CronExpression.${2:EVERY_HOUR})\n  async handle(): Promise<void> {\n    this.logger.log('Running ${1:Cleanup}Task');$0\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS scheduled @Cron task provider.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "nestws",
+      "insertText": "import { MessageBody, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';\nimport type { Server } from 'socket.io';\n\n@WebSocketGateway({ cors: true })\nexport class ${1:Events}Gateway {\n  @WebSocketServer()\n  server!: Server;\n\n  @SubscribeMessage('${2:message}')\n  handleEvent(@MessageBody() payload: ${3:unknown}) {\n    $0\n    return payload;\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: nestjs",
+      "documentation": "NestJS WebSocketGateway with @SubscribeMessage handler.",
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "label": "phpdto",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\DTOs;\n\nfinal readonly class ${1:Name}Data\n{\n    public function __construct(\n        public ${2:string} \\$${3:value},$0\n    ) {}\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "PHP 8.2+ strict readonly DTO class.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "phpenum",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Enums;\n\nenum ${1:Status}: string\n{\n    case ${2:Active} = '${3:active}';\n    case ${4:Inactive} = '${5:inactive}';$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "PHP 8.1+ string-backed enum.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "phpsvc",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Services;\n\nfinal readonly class ${1:Order}Service\n{\n    public function __construct(\n        private ${2:OrderRepository} \\$${3:repository},\n    ) {}\n\n    public function ${4:execute}(): ${5:void}\n    {\n        $0\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "PHP 8.2+ readonly service with constructor DI.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lctrl",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Http\\\\Controllers;\n\nuse Illuminate\\\\Http\\\\JsonResponse;\n\nfinal class ${1:Resource}Controller extends Controller\n{\n    public function ${2:index}(): JsonResponse\n    {\n        $0\n        return response()->json([]);\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel JSON API controller skeleton.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lreq",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Http\\\\Requests;\n\nuse Illuminate\\\\Foundation\\\\Http\\\\FormRequest;\n\nfinal class ${1:StoreItem}Request extends FormRequest\n{\n    public function authorize(): bool\n    {\n        return true;\n    }\n\n    /** @return array<string, mixed> */\n    public function rules(): array\n    {\n        return [\n            '${2:name}' => ['required', 'string', 'max:255'],$0\n        ];\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel FormRequest with validation rules.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lres",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Http\\\\Resources;\n\nuse Illuminate\\\\Http\\\\Request;\nuse Illuminate\\\\Http\\\\Resources\\\\Json\\\\JsonResource;\n\nfinal class ${1:Item}Resource extends JsonResource\n{\n    /** @return array<string, mixed> */\n    public function toArray(Request \\$request): array\n    {\n        return [\n            'id' => \\$this->id,$0\n        ];\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel JsonResource transformer.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "ltx",
+      "insertText": "DB::transaction(function () use (\\$${1:data}) {\n    $0\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel atomic DB transaction closure.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lscope",
+      "insertText": "public function scope${1:Active}(Builder \\$query): Builder\n{\n    return \\$query->where('${2:is_active}', true);$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel Eloquent local query scope.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "ljob",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Jobs;\n\nuse Illuminate\\\\Contracts\\\\Queue\\\\ShouldQueue;\nuse Illuminate\\\\Foundation\\\\Queue\\\\Queueable;\n\nfinal class ${1:ProcessItem}Job implements ShouldQueue\n{\n    use Queueable;\n\n    public int \\$tries = 3;\n\n    public function __construct(\n        public readonly ${2:int} \\$${3:itemId},\n    ) {}\n\n    public function handle(): void\n    {\n        $0\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel queued job with retry limit.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lpolicy",
+      "insertText": "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\\\Policies;\n\nuse App\\\\Models\\\\User;\nuse App\\\\Models\\\\${1:Item};\n\nfinal class ${1:Item}Policy\n{\n    public function update(User \\$user, ${1:Item} \\$${2:item}): bool\n    {\n        return \\$user->id === \\$${2:item}->user_id;$0\n    }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel authorization policy class.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "ltest",
+      "insertText": "test('${1:it handles the expected behavior}', function () {\n    $0\n\n    expect(true)->toBeTrue();\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Pest PHP unit/feature test block.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "lroute",
+      "insertText": "Route::middleware(['${1:auth:sanctum}'])->prefix('${2:v1}')->group(function (): void {\n    Route::apiResource('${3:items}', ${4:Item}Controller::class);$0\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: php",
+      "documentation": "Laravel versioned API route group with middleware.",
+      "languages": [
+        "php"
+      ]
+    },
+    {
+      "label": "rfc",
+      "insertText": "type ${1:Component}Props = {\n  $2\n};\n\nexport function ${1:Component}({ $3 }: ${1:Component}Props) {\n  return (\n    <div>$0</div>\n  );\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Typed React function component with named export.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uef",
+      "insertText": "useEffect(() => {\n  $1\n\n  return () => {\n    $0\n  };\n}, [$2]);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "useEffect with cleanup function.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uefabort",
+      "insertText": "useEffect(() => {\n  const controller = new AbortController();\n\n  async function load() {\n    const res = await fetch(${1:url}, { signal: controller.signal });\n    if (!res.ok) return;\n    $0\n  }\n\n  void load().catch((err) => {\n    if (err instanceof DOMException && err.name === 'AbortError') return;\n    throw err;\n  });\n\n  return () => controller.abort();\n}, [${2:url}]);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "useEffect fetch with AbortController cancellation.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "urd",
+      "insertText": "type ${1:State} = {\n  $2\n};\n\ntype ${1:State}Action =\n  | { type: '${3:reset}' };\n\nfunction ${4:reducer}(state: ${1:State}, action: ${1:State}Action): ${1:State} {\n  switch (action.type) {\n    case '${3:reset}':\n      return state;\n  }\n}\n\nconst [state, dispatch] = useReducer(${4:reducer}, $0);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Typed useReducer with discriminated union actions.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uctx",
+      "insertText": "import { createContext, useContext, type ReactNode } from 'react';\n\ntype ${1:Name}ContextValue = {\n  $2\n};\n\nconst ${1:Name}Context = createContext<${1:Name}ContextValue | null>(null);\n\nexport function ${1:Name}Provider({ children, value }: { children: ReactNode; value: ${1:Name}ContextValue }) {\n  return <${1:Name}Context.Provider value={value}>{children}</${1:Name}Context.Provider>;\n}\n\nexport function use${1:Name}(): ${1:Name}ContextValue {\n  const ctx = useContext(${1:Name}Context);\n  if (!ctx) {\n    throw new Error('use${1:Name} must be used within ${1:Name}Provider');\n  }\n  return ctx;\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Typed React Context, Provider, and guarded consumer hook.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uref",
+      "insertText": "const ${1:inputRef} = useRef<${2:HTMLInputElement}>(null);$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Typed DOM ref initialized to null.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "udebounce",
+      "insertText": "export function useDebouncedValue<T>(value: T, delayMs = ${1:300}): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const id = window.setTimeout(() => setDebounced(value), delayMs);\n    return () => window.clearTimeout(id);\n  }, [value, delayMs]);\n\n  return debounced;\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Custom hook returning a debounced value.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uqry",
+      "insertText": "export function use${1:Items}(${2:params}: ${3:Params}) {\n  return useQuery({\n    queryKey: ['${4:items}', ${2:params}],\n    queryFn: ({ signal }) => ${5:fetchItems}(${2:params}, signal),\n  });\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "TanStack Query wrapper hook with AbortSignal forwarding.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "umut",
+      "insertText": "const queryClient = useQueryClient();\n\nreturn useMutation({\n  mutationFn: (${1:payload}: ${2:Payload}) => ${3:mutateFn}(${1:payload}),\n  onSuccess: () => {\n    void queryClient.invalidateQueries({ queryKey: ['${4:items}'] });\n    $0\n  },\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "TanStack Query mutation hook with cache invalidation.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "uform",
+      "insertText": "const form = useForm<${1:FormValues}>({\n  resolver: zodResolver(${2:schema}),\n  defaultValues: {\n    $0\n  },\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "React Hook Form setup with Zod schema resolver.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "errbound",
+      "insertText": "import { Component, type ErrorInfo, type ReactNode } from 'react';\n\ntype Props = { children: ReactNode; fallback: ReactNode };\ntype State = { hasError: boolean };\n\nexport class ${1:ErrorBoundary} extends Component<Props, State> {\n  state: State = { hasError: false };\n\n  static getDerivedStateFromError(): State {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error: Error, info: ErrorInfo) {\n    $0\n  }\n\n  render() {\n    return this.state.hasError ? this.props.fallback : this.props.children;\n  }\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Typed React class ErrorBoundary component.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "umemo",
+      "insertText": "const ${1:derived} = useMemo(() => {\n  return $0;\n}, [${2:deps}]);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: react",
+      "documentation": "Memoized derived value.",
+      "languages": [
+        "tsx",
+        "typescript",
+        "jsx",
+        "javascript"
+      ]
+    },
+    {
+      "label": "s5comp",
+      "insertText": "<script lang=\"ts\">\n  type Props = {\n    ${1:label}: ${2:string};\n  };\n\n  let { ${1:label} }: Props = \\$props();\n</script>\n\n<div>$0</div>",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 component with typed $props rune.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5state",
+      "insertText": "let ${1:count} = \\$state<${2:number}>(${3:0});$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 reactive $state rune.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5derived",
+      "insertText": "let ${1:total} = \\$derived.by(() => {\n  return $0;\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 $derived.by computed rune.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5effect",
+      "insertText": "\\$effect(() => {\n  $1\n  return () => {\n    $0\n  };\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 $effect rune with teardown callback.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5props",
+      "insertText": "type Props = {\n  ${1:title}: ${2:string};\n  ${3:disabled}?: boolean;\n};\n\nlet { ${1:title}, ${3:disabled} = false }: Props = \\$props();$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Typed Svelte 5 $props destructuring with defaults.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5bind",
+      "insertText": "let { ${1:value} = \\$bindable(${2:''}) }: { ${1:value}?: ${3:string} } = \\$props();$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 $bindable prop rune.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "s5snip",
+      "insertText": "{#snippet ${1:row}(${2:item})}\n  <div>$0</div>\n{/snippet}\n\n{@render ${1:row}(${3:value})}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "Svelte 5 reusable {#snippet} block and {@render} tag.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "skload",
+      "insertText": "import { error } from '@sveltejs/kit';\nimport type { PageServerLoad } from './\\$types';\n\nexport const load: PageServerLoad = async ({ params, locals }) => {\n  const item = await $1;\n  if (!item) {\n    throw error(404, 'Not found');\n  }\n  return { item };$0\n};",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "SvelteKit typed PageServerLoad with 404 guard.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "skaction",
+      "insertText": "import { fail } from '@sveltejs/kit';\nimport type { Actions } from './\\$types';\n\nexport const actions: Actions = {\n  ${1:default}: async ({ request }) => {\n    const data = await request.formData();\n    const value = String(data.get('${2:name}') ?? '').trim();\n    if (!value) {\n      return fail(400, { error: '${2:name} is required' });\n    }\n    $0\n    return { ok: true };\n  },\n};",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "SvelteKit server form action with validation failure.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "skapi",
+      "insertText": "import { json } from '@sveltejs/kit';\nimport type { RequestHandler } from './\\$types';\n\nexport const ${1:GET}: RequestHandler = async ({ url }) => {\n  $0\n  return json({ ok: true });\n};",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "SvelteKit +server.ts RequestHandler endpoint.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "skhook",
+      "insertText": "import type { Handle } from '@sveltejs/kit';\n\nexport const handle: Handle = async ({ event, resolve }) => {\n  $0\n  return resolve(event);\n};",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: svelte",
+      "documentation": "SvelteKit server Handle hook.",
+      "languages": [
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vsetup",
+      "insertText": "<script setup lang=\"ts\">\n$1\n</script>\n\n<template>\n  <div>$0</div>\n</template>",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Vue 3 Single-File Component with TypeScript script setup.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vprops",
+      "insertText": "const props = withDefaults(\n  defineProps<{\n    ${1:title}: ${2:string};\n  }>(),\n  {\n    $0\n  },\n);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed defineProps with default values.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vemits",
+      "insertText": "const emit = defineEmits<{\n  ${1:update}: [${2:value}: ${3:string}];$0\n}>();",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed Vue 3.3+ defineEmits tuple syntax.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vmodel",
+      "insertText": "const ${1:model} = defineModel<${2:string}>({ required: true });$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Vue 3.4+ typed defineModel two-way binding.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vcomp",
+      "insertText": "const ${1:derived} = computed<${2:string}>(() => {\n  return $0;\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed computed ref.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vwatch",
+      "insertText": "watch(\n  () => ${1:source},\n  (next, prev) => {\n    $0\n  },\n  { immediate: ${2:false} },\n);",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed watch getter with previous and next values.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vwatcheffect",
+      "insertText": "watchEffect((onCleanup) => {\n  $1\n  onCleanup(() => {\n    $0\n  });\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "watchEffect with cleanup callback.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vcomposable",
+      "insertText": "import { ref } from 'vue';\n\nexport function use${1:Feature}(${2:initial}: ${3:string}) {\n  const state = ref<${3:string}>(${2:initial});\n\n  function update(next: ${3:string}) {\n    state.value = next;\n  }\n\n  return { state, update };$0\n}",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed Vue 3 composable function.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vpinia",
+      "insertText": "import { defineStore } from 'pinia';\nimport { computed, ref } from 'vue';\n\nexport const use${1:Feature}Store = defineStore('${2:feature}', () => {\n  const items = ref<${3:string}[]>([]);\n  const count = computed(() => items.value.length);\n\n  function add(item: ${3:string}) {\n    items.value.push(item);\n  }\n\n  return { items, count, add };$0\n});",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Pinia setup store with ref, computed, and action.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vprovide",
+      "insertText": "import { inject, provide, type InjectionKey } from 'vue';\n\nexport const ${1:FEATURE}_KEY: InjectionKey<${2:FeatureContext}> = Symbol('${1:feature}');\n\nexport function provide${3:Feature}(value: ${2:FeatureContext}) {\n  provide(${1:FEATURE}_KEY, value);\n}\n\nexport function use${3:Feature}(): ${2:FeatureContext} {\n  const ctx = inject(${1:FEATURE}_KEY);\n  if (!ctx) {\n    throw new Error('Missing ${3:Feature} provider');\n  }\n  return ctx;\n}$0",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed InjectionKey provide/inject pair.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    },
+    {
+      "label": "vslot",
+      "insertText": "const slots = defineSlots<{\n  default(props: { ${1:item}: ${2:unknown} }): unknown;$0\n}>();",
+      "snippet": true,
+      "kind": "snippet",
+      "detail": "stack: vue",
+      "documentation": "Typed defineSlots declaration.",
+      "languages": [
+        "vue",
+        "typescript"
+      ]
+    }
+  ]
+}

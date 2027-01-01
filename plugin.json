@@ -1,0 +1,170 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "license": "MIT",
+  "id": "local.autocomplete",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.2.0",
+  "winc": ">=0.4.0",
+  "permissions": [
+    "file",
+    "edit",
+    { "kind": "process", "command": "node" },
+    { "kind": "process", "command": "tsc" },
+    { "kind": "process", "command": "vue-language-server" },
+    { "kind": "process", "command": "svelteserver" },
+    { "kind": "process", "command": "intelephense" },
+    { "kind": "process", "command": "gopls" }
+  ],
+  "main": {
+    "command": "node ${plugin:dir}/dist/main.js",
+    "files": [
+      "dist/protocol.js",
+      "dist/document-store.js",
+      "dist/dictionary.js",
+      "dist/markdown-extractor.js",
+      "dist/repo-scanner.js",
+      "dist/workspace-index.js",
+      "dist/lsp-bridge.js",
+      "dist/autocomplete.js",
+      "data/default-dictionary.json"
+    ],
+    "documents": ["*"],
+    "completion": {
+      "languages": ["*"],
+      "triggerCharacters": [".", ":", "/", "-", "_"]
+    }
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "enabled",
+        "title": "%setting.enabled.title%",
+        "description": "%setting.enabled.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "ghostTextEnabled",
+        "title": "%setting.ghostTextEnabled.title%",
+        "description": "%setting.ghostTextEnabled.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "popupEnabled",
+        "title": "%setting.popupEnabled.title%",
+        "description": "%setting.popupEnabled.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "useLspForGhostText",
+        "title": "%setting.useLspForGhostText.title%",
+        "description": "%setting.useLspForGhostText.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "scanWorkspace",
+        "title": "%setting.scanWorkspace.title%",
+        "description": "%setting.scanWorkspace.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "extraScanPaths",
+        "title": "%setting.extraScanPaths.title%",
+        "description": "%setting.extraScanPaths.description%",
+        "type": "string",
+        "multiline": true,
+        "placeholder": "%setting.extraScanPaths.placeholder%",
+        "default": ""
+      },
+      {
+        "key": "dictionaryPath",
+        "title": "%setting.dictionaryPath.title%",
+        "description": "%setting.dictionaryPath.description%",
+        "type": "string",
+        "placeholder": "%setting.dictionaryPath.placeholder%",
+        "default": ""
+      },
+      {
+        "key": "minPrefixLength",
+        "title": "%setting.minPrefixLength.title%",
+        "description": "%setting.minPrefixLength.description%",
+        "type": "number",
+        "integer": true,
+        "min": 1,
+        "max": 10,
+        "default": 2
+      },
+      {
+        "key": "debounceMs",
+        "title": "%setting.debounceMs.title%",
+        "description": "%setting.debounceMs.description%",
+        "type": "number",
+        "integer": true,
+        "min": 20,
+        "max": 1000,
+        "default": 80
+      },
+      {
+        "key": "maxPopupItems",
+        "title": "%setting.maxPopupItems.title%",
+        "description": "%setting.maxPopupItems.description%",
+        "type": "number",
+        "integer": true,
+        "min": 5,
+        "max": 200,
+        "default": 50
+      }
+    ],
+    "languageServers": [
+      {
+        "languages": ["javascript", "jsx", "typescript", "tsx"],
+        "command": "tsc",
+        "args": ["--lsp", "--stdio"],
+        "versionArgs": ["--version"]
+      },
+      {
+        "languages": ["vue"],
+        "command": "vue-language-server",
+        "args": ["--stdio"],
+        "versionArgs": ["--version"]
+      },
+      {
+        "languages": ["svelte"],
+        "command": "svelteserver",
+        "args": ["--stdio"]
+      },
+      {
+        "languages": ["php"],
+        "command": "intelephense",
+        "args": ["--stdio"]
+      },
+      {
+        "languages": ["go"],
+        "command": "gopls",
+        "args": ["serve"],
+        "versionArgs": ["version"]
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "alt+\\",
+        "command": "main:local.autocomplete.trigger"
+      },
+      {
+        "key": "ctrl+alt+a",
+        "command": "main:local.autocomplete.toggle"
+      },
+      {
+        "key": "ctrl+alt+r",
+        "command": "main:local.autocomplete.reindex"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "winc-autocomplete",
+  "version": "0.2.0",
+  "private": true,
+  "description": "All-in-one local autocomplete plugin (workspace index, custom JSON dictionary, and LSP ghost text) for the Winc editor",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "scan-repos": "npm run build && node dist/scan-repos.js",
+    "check": "node scripts/winc-cli.mjs plugin check .",
+    "pack": "npm run build && node scripts/winc-cli.mjs plugin pack ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
