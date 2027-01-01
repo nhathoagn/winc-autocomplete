@@ -27,9 +27,44 @@ npm run pack
 
 ## Nạp plugin vào Winc
 
+### Cách A: Cài trực tiếp từ Git URL *(khuyên dùng — không cần build)*
+1. Mở Winc → **Settings → Plugins → Add Plugin → Install from Git**.
+2. Dán URL:
+   ```text
+   https://github.com/nhathoagn/winc-autocomplete.git
+   ```
+3. Chấp nhận các quyền plugin yêu cầu (`file`, `edit`, và `process` cho `node`, `tsc`, `vue-language-server`, `svelteserver`, `intelephense`, `gopls`).
+
+### Cách B: Nạp thư mục local (Development Plugin)
 1. Mở Winc → **Settings → Plugins → Add Plugin → Load Development Plugin**.
 2. Chọn thư mục plugin bạn đã clone (ví dụ `~/Documents/winc-autocomplete`).
-3. Cấp quyền khi Winc hỏi (`file`, `edit`, `process: node`).
+3. Chấp nhận các quyền Winc hỏi.
+
+> **Lưu ý:** Bộ từ điển **70 snippet tinh tuyển** cho 6 stack (**React, Vue, Svelte, PHP, NestJS, Go**) đã được đóng gói sẵn tại `data/default-dictionary.json` và **tự động nạp** mà không cần cấu hình `dictionaryPath`.
+
+## Cài đặt Language Server (LSP)
+
+Plugin đã khai báo sẵn `contributes.languageServers` trong `plugin.json` cho 5 LSP server. Bạn chỉ cần cài các binary tương ứng với stack mình dùng:
+
+### 1. React / JS / TS / NestJS, Vue, Svelte, PHP (qua npm)
+```bash
+npm install -g typescript @vue/language-server svelte-language-server intelephense
+```
+
+### 2. Go (`gopls`)
+```bash
+go install golang.org/x/tools/gopls@latest
+```
+Sau đó đảm bảo `~/go/bin` nằm trong `PATH` (thêm vào `~/.zshrc` hoặc `~/.bashrc`):
+```bash
+export PATH="$HOME/go/bin:$PATH"
+```
+
+### Xử lý lỗi thường gặp
+- **TypeScript 7+ (`tsc --lsp --stdio`):** Plugin dùng LSP tích hợp sẵn của TypeScript 7 (`tsc --lsp --stdio`), **không cần cài `typescript-language-server`**. (Tránh lỗi `Could not find a valid TypeScript installation` do TypeScript 7 không còn file `lib/tsserver.js`.)
+- **Cảnh báo `Permission doesn't cover ...`:** Vào **Settings → Plugins → Local Autocomplete → Permissions** duyệt các quyền `process` mới, hoặc **Remove** plugin rồi nạp lại.
+- **Winc không tìm thấy binary khi mở từ Finder (macOS):** Nếu `node` / `tsc` / `gopls` cài qua `nvm` hoặc `~/go/bin` chưa được Finder kế thừa vào `PATH`, hãy khởi động Winc từ terminal hoặc tạo symlink các binary cần dùng sang `/opt/homebrew/bin`.
+- **Kiểm tra nhanh LSP đã chạy:** Mở một file `.tsx`, `.vue`, `.svelte`, `.php` hoặc `.go` — thanh trạng thái dưới cùng sẽ hiện tên server (ví dụ `TSX  tsc`) thay vì `Not installed`.
 
 ## Từ điển riêng (`.winc-autocomplete.json`)
 
